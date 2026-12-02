@@ -219,8 +219,8 @@
 
     .tray-wells {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      min-height: 92px;
+      place-items: center;
       padding: 8px;
       border: 2px solid #c99d68;
       border-radius: 17px;
@@ -230,7 +230,7 @@
 
     .tray-dumpling {
       display: grid;
-      min-width: 0;
+      width: 62px;
       aspect-ratio: 1.2;
       place-items: center;
       border: 2px solid #c59c6d;
@@ -242,8 +242,6 @@
       color: #b68152;
       font-size: 1.1rem;
     }
-
-    .tray-dumpling:nth-child(3n + 2) { background-color: #efc1a8; }
 
     .toy {
       position: absolute;
@@ -621,10 +619,9 @@
           <span class="sparkle three" aria-hidden="true">✦</span>
           <div class="packaging" id="packaging" aria-hidden="true">
             <div class="wrapper">
-              <div class="tray-label">DUMPLING SQUISHIES</div>
+              <div class="tray-label">DUMPLING STEAMER</div>
               <div class="tray-wells">
-                <span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span>
-                <span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span>
+                <span class="tray-dumpling">🥟</span>
               </div>
             </div>
           </div>
@@ -699,6 +696,13 @@
         { name: "Chili Shine", color: "linear-gradient(145deg, #ffb07d, #e66c58)" }
       ];
       const rarityNames = ["", "Common", "Uncommon", "Rare", "Ultra rare", "Legendary"];
+      const rarityWeights = {
+        Common: 55,
+        Uncommon: 25,
+        Rare: 13,
+        "Ultra rare": 6,
+        Legendary: 1
+      };
       let generatedCount = 0;
       generation:
       for (const style of styles) {
@@ -793,9 +797,20 @@
         document.getElementById("collection-subtitle").textContent = `${quantities.size} / ${friends.length} options`;
       }
 
+      function chooseFriend() {
+        const rarityRoll = Math.random() * 100;
+        let weightTotal = 0;
+        const rarity = Object.keys(rarityWeights).find(name => {
+          weightTotal += rarityWeights[name];
+          return rarityRoll < weightTotal;
+        });
+        const friendsAtRarity = friends.filter(friend => friend.rarity === rarity);
+        return friendsAtRarity[Math.floor(Math.random() * friendsAtRarity.length)];
+      }
+
       function openSurprise() {
-        const index = Math.floor(Math.random() * friends.length);
-        currentFriend = friends[index];
+        currentFriend = chooseFriend();
+        const index = friends.indexOf(currentFriend);
         toyBody.style.setProperty("--toy-color", currentFriend.color);
         document.getElementById("toy-name").textContent = `${currentFriend.emoji} ${currentFriend.name}`;
         document.getElementById("rarity").textContent = currentFriend.rarity;
