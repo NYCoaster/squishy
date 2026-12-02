@@ -643,7 +643,7 @@
       <aside class="side">
         <section class="side-card">
           <h1>A little <em>surprise</em><br>for your day.</h1>
-          <p class="intro" id="description">Unwrap one of 1,000 dumpling squishies, meet your new tiny friend, and give it a gentle squeeze. Collect different styles—or find a dupe!</p>
+          <p class="intro" id="description">Meet the seven rainbow dumplings, and keep an eye out for the super-rare golden dumpling—it appears just 1% of the time!</p>
           <div class="rarity-card" aria-live="polite">
             <div><span class="rarity-label">surprise rarity</span><span class="rarity-value" id="rarity">???</span></div>
             <span class="rarity-stars" id="rarity-stars" aria-label="Rarity unknown">☆☆☆☆☆</span>
@@ -651,9 +651,9 @@
         </section>
 
         <section class="side-card collection-card">
-          <div class="section-heading"><h2>Your dumpling tray</h2><small id="collection-subtitle">0 / 1,000 options</small></div>
+          <div class="section-heading"><h2>Your dumpling tray</h2><small id="collection-subtitle">0 / 8 options</small></div>
           <div class="collection-grid" id="collection-grid" aria-label="Collected dumpling squishies"></div>
-          <p class="collection-note">Discover all 1,000 dumpling styles. Duplicate finds count too! Your tray stays saved on this device.</p>
+          <p class="collection-note">Collect all seven rainbow colors and the 1% golden dumpling. Duplicates count too! Your tray stays saved on this device.</p>
         </section>
       </aside>
     </main>
@@ -663,68 +663,15 @@
   <script>
     (() => {
       const friends = [
-        { name: "Xiao Bao", emoji: "🥟", color: "linear-gradient(145deg, #fff0cb, #e8ba81)", rarity: "Common", stars: 1, note: "A classic little soup dumpling with a cozy golden glow." },
-        { name: "Chive Pocket", emoji: "🥟", color: "linear-gradient(145deg, #d7edaa, #91bd76)", rarity: "Common", stars: 1, note: "A fresh and friendly dumpling stuffed with garden greens." },
-        { name: "Mushroom Bao", emoji: "🥟", color: "linear-gradient(145deg, #ead5c5, #bc9681)", rarity: "Common", stars: 1, note: "Earthy, mellow, and wonderfully pillowy." },
-        { name: "Carrot Cutie", emoji: "🥟", color: "linear-gradient(145deg, #ffd39e, #f49b69)", rarity: "Common", stars: 1, note: "A bright little veggie dumpling with a sunny squish." },
-        { name: "Berry Bao", emoji: "🥟", color: "linear-gradient(145deg, #ffc4d8, #e983a8)", rarity: "Uncommon", stars: 2, note: "A sweet pink bao with a berry-soft middle." },
-        { name: "Taro Puff", emoji: "🥟", color: "linear-gradient(145deg, #e3c9f4, #b18bd2)", rarity: "Uncommon", stars: 2, note: "A lilac taro dumpling, fluffy as a little cloud." },
-        { name: "Pumpkin Potsticker", emoji: "🥟", color: "linear-gradient(145deg, #ffd27b, #e9984c)", rarity: "Uncommon", stars: 2, note: "A golden pumpkin potsticker with a happy little crimp." },
-        { name: "Curry Cloud", emoji: "🥟", color: "linear-gradient(145deg, #ffe797, #e8bd54)", rarity: "Uncommon", stars: 2, note: "A warm curry dumpling with a soft, sunny center." },
-        { name: "Matcha Mochi", emoji: "🥟", color: "linear-gradient(145deg, #cce5a4, #85b779)", rarity: "Rare", stars: 3, note: "A smooth matcha mochi dumpling, extra bouncy and extra soft." },
-        { name: "Black Sesame Bao", emoji: "🥟", color: "linear-gradient(145deg, #c8b9b1, #81716d)", rarity: "Rare", stars: 3, note: "A little toasted sesame bao with a mellow, cozy vibe." },
-        { name: "Chili Crisp Champ", emoji: "🥟", color: "linear-gradient(145deg, #ffb07d, #e66c58)", rarity: "Rare", stars: 3, note: "Looks spicy, feels squishy. This dumpling is all charm." },
-        { name: "Rainbow Har Gow", emoji: "🥟", color: "linear-gradient(145deg, #ffc7ed, #a8c8f4)", rarity: "Rare", stars: 3, note: "A shimmering rainbow dumpling with a translucent-looking glow." },
-        { name: "Peach Bun", emoji: "🥟", color: "linear-gradient(145deg, #ffd6b5, #ff9f9e)", rarity: "Ultra rare", stars: 4, note: "A peach-shaped bao with the sweetest, squishiest smile." },
-        { name: "Moon Festival", emoji: "🥟", color: "linear-gradient(145deg, #d8d0ff, #9387d4)", rarity: "Ultra rare", stars: 4, note: "A moonlit dumpling sprinkled with a little midnight magic." },
-        { name: "Golden Gyoza", emoji: "🥟", color: "linear-gradient(145deg, #fff09b, #edb84c)", rarity: "Ultra rare", stars: 4, note: "A perfectly golden gyoza, crisp-looking and cloud-soft." },
-        { name: "Lucky Dragon Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #b9edc4, #55b890)", rarity: "Legendary", stars: 5, note: "The legendary lucky dumpling! A rare little treasure for your tray." }
+        { name: "Red Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #ff9a9e, #e84a5f)", rarity: "Common", stars: 1, note: "A bright red dumpling with a bold, cheerful squish." },
+        { name: "Orange Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #ffd39e, #f28c28)", rarity: "Common", stars: 1, note: "A sunny orange dumpling, warm as a little sunset." },
+        { name: "Yellow Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #fff09b, #edc531)", rarity: "Common", stars: 1, note: "A happy yellow dumpling with a little ray of sunshine." },
+        { name: "Green Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #c9ef9a, #69b578)", rarity: "Common", stars: 1, note: "A fresh green dumpling, soft and garden-bright." },
+        { name: "Blue Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #a9ddff, #4a90e2)", rarity: "Common", stars: 1, note: "A breezy blue dumpling with a calm, cloud-soft squish." },
+        { name: "Indigo Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #b8b5ff, #5b5fc7)", rarity: "Common", stars: 1, note: "A dreamy indigo dumpling with a midnight-sky glow." },
+        { name: "Violet Rainbow Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #dfb5ff, #9955bb)", rarity: "Common", stars: 1, note: "A playful violet dumpling with a soft, magical shine." },
+        { name: "Golden Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #fff4a8, #d99a16)", rarity: "Legendary", stars: 5, note: "A super-rare golden dumpling! It only appears 1% of the time." }
       ];
-
-      const styles = ["Crescent", "Lucky", "Cozy", "Golden", "Rose", "Moonlit", "Garden", "Starry", "Rainbow", "Tiny"];
-      const fillings = ["Tofu", "Chive", "Mushroom", "Carrot", "Red Bean", "Taro", "Pumpkin", "Curry", "Matcha", "Sesame"];
-      const finishes = [
-        { name: "Velvet", color: "linear-gradient(145deg, #f8d6c0, #d6a183)" },
-        { name: "Crystal", color: "linear-gradient(145deg, #d7edff, #91b9e8)" },
-        { name: "Peach Glaze", color: "linear-gradient(145deg, #ffd6b5, #ff9f9e)" },
-        { name: "Mint Glaze", color: "linear-gradient(145deg, #d8f1cc, #88c7a2)" },
-        { name: "Berry Glaze", color: "linear-gradient(145deg, #ffc4d8, #e983a8)" },
-        { name: "Taro Glaze", color: "linear-gradient(145deg, #e3c9f4, #b18bd2)" },
-        { name: "Honey Glaze", color: "linear-gradient(145deg, #fff09b, #edb84c)" },
-        { name: "Sesame Dust", color: "linear-gradient(145deg, #d3c3b9, #968176)" },
-        { name: "Stardust", color: "linear-gradient(145deg, #ffe0f5, #bd9cf2)" },
-        { name: "Chili Shine", color: "linear-gradient(145deg, #ffb07d, #e66c58)" }
-      ];
-      const rarityNames = ["", "Common", "Uncommon", "Rare", "Ultra rare", "Legendary"];
-      const rarityWeights = {
-        Common: 55,
-        Uncommon: 25,
-        Rare: 13,
-        "Ultra rare": 6,
-        Legendary: 1
-      };
-      let generatedCount = 0;
-      generation:
-      for (const style of styles) {
-        for (const filling of fillings) {
-          for (const finish of finishes) {
-            if (friends.length === 1000) break generation;
-            generatedCount++;
-            const stars = generatedCount % 100 < 55 ? 1
-              : generatedCount % 100 < 80 ? 2
-                : generatedCount % 100 < 93 ? 3
-                  : generatedCount % 100 < 99 ? 4 : 5;
-            friends.push({
-              name: `${style} ${filling} ${finish.name} Dumpling`,
-              emoji: "🥟",
-              color: finish.color,
-              rarity: rarityNames[stars],
-              stars,
-              note: `A ${style.toLowerCase()} ${filling.toLowerCase()} dumpling with a ${finish.name.toLowerCase()} finish.`
-            });
-          }
-        }
-      }
 
       const stage = document.getElementById("stage");
       const openButton = document.getElementById("open-button");
@@ -733,7 +680,7 @@
       const toyBody = document.getElementById("toy-body");
       const hint = document.getElementById("hint");
       const toast = document.getElementById("toast");
-      const storageKey = "squishy-surprise-collection";
+      const storageKey = "squishy-surprise-collection-v2";
       let collection = loadCollection();
       let currentFriend = null;
       let toastTimer;
@@ -798,14 +745,8 @@
       }
 
       function chooseFriend() {
-        const rarityRoll = Math.random() * 100;
-        let weightTotal = 0;
-        const rarity = Object.keys(rarityWeights).find(name => {
-          weightTotal += rarityWeights[name];
-          return rarityRoll < weightTotal;
-        });
-        const friendsAtRarity = friends.filter(friend => friend.rarity === rarity);
-        return friendsAtRarity[Math.floor(Math.random() * friendsAtRarity.length)];
+        if (Math.random() < 0.01) return friends[friends.length - 1];
+        return friends[Math.floor(Math.random() * (friends.length - 1))];
       }
 
       function openSurprise() {
