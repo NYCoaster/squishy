@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Squishy Surprise — Opening Simulator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #392b45;
+      --muted: #887b8d;
+      --pink: #ff83a8;
+      --pink-dark: #f45d8b;
+      --cream: #fff8f1;
+      --purple: #9274cf;
+      --shadow: 0 18px 50px #50355117;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 9%, #ffe1eb 0, transparent 26rem),
+        radial-gradient(ellipse at 90% 72%, #e8defc 0, transparent 27rem),
+        var(--cream);
+      font-family: ui-rounded, "Avenir Next", Avenir, system-ui, sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 2px solid #fff;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ffbad0, #ff7fa4);
+      box-shadow: 0 7px 15px #f45d8b33;
+      font-size: 1.35rem;
+      transform: rotate(-7deg);
+    }
+
+    .collection-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: 1px solid #eee4ed;
+      border-radius: 999px;
+      background: #ffffffb8;
+      color: #66566d;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+
+    .collection-pill span {
+      color: var(--pink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(290px, .8fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .stage, .side-card {
+      border: 1px solid #ffffff;
+      border-radius: 30px;
+      background: #ffffffa8;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .stage {
+      position: relative;
+      display: flex;
+      min-height: 560px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 34px 24px 30px;
+      background:
+        radial-gradient(ellipse at 50% 62%, #fff 0, #fff8fc 40%, transparent 75%),
+        #fffafc;
+    }
+
+    .stage::before, .stage::after {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid #f6e8f1;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .stage::before { top: -90px; left: -85px; }
+    .stage::after { right: -100px; bottom: -90px; width: 250px; height: 250px; }
+
+    .stage-label {
+      position: absolute;
+      top: 25px;
+      left: 28px;
+      color: #a293a5;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      width: 100%;
+      min-height: 340px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .spotlight {
+      position: absolute;
+      z-index: -1;
+      width: min(74vw, 360px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffeaf2 0, #fff2f7aa 50%, transparent 72%);
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #edb4cc;
+      animation: twinkle 2.4s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .sparkle.one { top: 14%; left: 18%; font-size: 1.4rem; }
+    .sparkle.two { top: 24%; right: 16%; animation-delay: .6s; }
+    .sparkle.three { bottom: 17%; left: 23%; animation-delay: 1.1s; }
+
+    .packaging {
+      position: relative;
+      width: 220px;
+      height: 235px;
+      transition: transform .55s cubic-bezier(.2, 1.5, .45, 1), opacity .4s;
+      transform-origin: center bottom;
+    }
+
+    .wrapper {
+      position: absolute;
+      inset: 3px 8px 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 4px solid #fff;
+      border-radius: 38px 38px 31px 31px;
+      background:
+        radial-gradient(circle at 30% 25%, #fff9 0 6px, transparent 7px),
+        radial-gradient(circle at 70% 66%, #fff7 0 5px, transparent 6px),
+        linear-gradient(145deg, #ffb8ce, #ff82a8 62%, #fa749e);
+      box-shadow: inset 0 -12px 0 #e95f8a22, 0 20px 30px #f7789a2c;
+      transition: transform .55s ease, opacity .45s ease;
+    }
+
+    .wrapper::before, .wrapper::after {
+      position: absolute;
+      top: 0;
+      width: 35px;
+      height: 100%;
+      background: #fff3;
+      content: "";
+      transform: skew(-12deg);
+    }
+
+    .wrapper::before { left: 19px; }
+    .wrapper::after { right: 16px; }
+
+    .wrapper-sticker {
+      z-index: 1;
+      display: grid;
+      width: 126px;
+      height: 126px;
+      place-items: center;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      background: #fff8f4;
+      box-shadow: 0 7px 0 #e8759524;
+      text-align: center;
+      transform: rotate(-5deg);
+    }
+
+    .wrapper-sticker .bear { font-size: 3rem; line-height: 1; }
+    .wrapper-sticker small {
+      display: block;
+      margin-top: 4px;
+      color: #cb6683;
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+
+    .package-tie {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 76px;
+      height: 24px;
+      border: 4px solid #fff;
+      border-radius: 20px;
+      background: #ff9fbb;
+      box-shadow: 0 5px 0 #e8759524;
+      transform: translateX(-50%);
+    }
+
+    .package-tie::before, .package-tie::after {
+      position: absolute;
+      top: -14px;
+      width: 26px;
+      height: 26px;
+      border: 4px solid #fff;
+      border-radius: 50% 50% 4px 50%;
+      background: #ff9fbb;
+      content: "";
+    }
+
+    .package-tie::before { left: 7px; transform: rotate(-34deg); }
+    .package-tie::after { right: 7px; transform: rotate(125deg); }
+
+    .toy {
+      position: absolute;
+      display: grid;
+      width: 186px;
+      height: 204px;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(28px) scale(.5);
+      transition: opacity .45s ease, transform .65s cubic-bezier(.18, 1.6, .45, 1);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .toy-body {
+      position: relative;
+      display: grid;
+      width: 158px;
+      height: 160px;
+      place-items: center;
+      border: 4px solid #ffffffb8;
+      border-radius: 48% 48% 43% 43%;
+      background: var(--toy-color, linear-gradient(145deg, #ffd978, #ffad79));
+      box-shadow:
+        inset -13px -16px 0 #9c53851c,
+        inset 9px 10px 0 #ffffff66,
+        0 19px 24px #70536a24;
+      transition: transform .18s cubic-bezier(.2, 1.5, .6, 1);
+    }
+
+    .toy-body::before, .toy-body::after {
+      position: absolute;
+      top: 45px;
+      width: 11px;
+      height: 15px;
+      border-radius: 50%;
+      background: #503946;
+      content: "";
+    }
+
+    .toy-body::before { left: 48px; }
+    .toy-body::after { right: 48px; }
+
+    .toy-face {
+      position: absolute;
+      top: 69px;
+      color: #9c5967;
+      font-size: 1.1rem;
+      font-weight: 850;
+    }
+
+    .toy-cheeks {
+      position: absolute;
+      top: 66px;
+      left: 28px;
+      width: 18px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f4779160;
+      box-shadow: 83px 0 #f4779160;
+    }
+
+    .toy-ears {
+      position: absolute;
+      top: -8px;
+      z-index: -1;
+      width: 36px;
+      height: 48px;
+      border: 4px solid #ffffffb8;
+      border-radius: 60% 60% 40% 40%;
+      background: inherit;
+    }
+
+    .toy-ears.left { left: 14px; transform: rotate(-20deg); }
+    .toy-ears.right { right: 14px; transform: rotate(20deg); }
+
+    .toy-tail {
+      position: absolute;
+      right: -23px;
+      bottom: 22px;
+      z-index: -1;
+      width: 47px;
+      height: 47px;
+      border: 4px solid #ffffffb8;
+      border-radius: 50%;
+      background: inherit;
+      box-shadow: inset -6px -6px 0 #9c53851c;
+    }
+
+    .toy-name {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      padding: 7px 15px;
+      border: 2px solid #fff;
+      border-radius: 99px;
+      background: #fff;
+      color: #715878;
+      font-size: .78rem;
+      font-weight: 850;
+      white-space: nowrap;
+      box-shadow: 0 5px 15px #674f6520;
+      transform: translateX(-50%);
+    }
+
+    .toy:active .toy-body, .toy.squishing .toy-body {
+      transform: scaleX(1.13) scaleY(.78) rotate(-3deg);
+    }
+
+    .toy.squishing { animation: wobble .38s ease; }
+
+    .stage.revealed .packaging { opacity: 0; transform: translateY(70px) scale(.72) rotate(9deg); }
+    .stage.revealed .toy { opacity: 1; transform: translateY(0) scale(1); }
+    .stage.revealed .toy:hover { transform: translateY(-5px) scale(1.025); }
+
+    .stage-actions {
+      z-index: 2;
+      display: flex;
+      min-height: 66px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .primary-button, .secondary-button {
+      min-height: 50px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .primary-button {
+      color: #fff;
+      background: linear-gradient(135deg, #ff8eaf, #f46694);
+      box-shadow: 0 8px 0 #da527d, 0 13px 22px #ef6c9536;
+    }
+
+    .primary-button:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #da527d, 0 16px 25px #ef6c9536; }
+    .primary-button:active { transform: translateY(5px); box-shadow: 0 3px 0 #da527d; }
+
+    .secondary-button {
+      color: #745e80;
+      border: 1px solid #eee3ee;
+      background: #fff;
+    }
+
+    .secondary-button:hover { background: #fff4f8; transform: translateY(-1px); }
+    button:focus-visible, .toy:focus-visible { outline: 3px solid #9577d5; outline-offset: 4px; }
+
+    .hint {
+      min-height: 22px;
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: .87rem;
+      text-align: center;
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-card { padding: 25px; }
+    .side-card h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      letter-spacing: -.065em;
+      line-height: 1.05;
+    }
+
+    .side-card h1 em { color: var(--pink-dark); font-style: normal; }
+    .intro {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.6;
+    }
+
+    .rarity-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 14px 15px;
+      border: 1px solid #f4eaf1;
+      border-radius: 18px;
+      background: #fff9fc;
+    }
+
+    .rarity-label {
+      display: block;
+      margin-bottom: 4px;
+      color: #a18fa5;
+      font-size: .67rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .rarity-value { font-size: .92rem; font-weight: 850; }
+    .rarity-stars { color: #f3b946; letter-spacing: .08em; }
+
+    .collection-card { flex: 1; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 850;
+      letter-spacing: -.025em;
+    }
+
+    .section-heading small { color: #a18fa5; font-size: .75rem; font-weight: 750; }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .collection-slot {
+      display: grid;
+      min-height: 75px;
+      place-items: center;
+      border: 1px dashed #e7dce8;
+      border-radius: 16px;
+      background: #fff9fc;
+      color: #d6c9d8;
+      font-size: 1.35rem;
+    }
+
+    .collection-slot.filled {
+      border-style: solid;
+      border-color: #f1e2ea;
+      background: linear-gradient(145deg, #fff1f6, #fffaf3);
+      font-size: 1.75rem;
+      animation: pop-in .35s cubic-bezier(.2, 1.6, .5, 1);
+    }
+
+    .collection-note {
+      margin: 12px 0 0;
+      color: #a18fa5;
+      font-size: .76rem;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 22px;
+      bottom: 22px;
+      max-width: min(340px, calc(100vw - 44px));
+      padding: 13px 17px;
+      border: 1px solid #fff;
+      border-radius: 16px;
+      background: #493a50;
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 750;
+      box-shadow: 0 12px 30px #392b4530;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .5; transform: scale(.85) rotate(-10deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(10deg); }
+    }
+
+    @keyframes wobble {
+      0%, 100% { rotate: 0deg; }
+      25% { rotate: -5deg; }
+      75% { rotate: 5deg; }
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: scale(.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(560px, calc(100% - 26px)); padding-top: 17px; }
+      header { margin-bottom: 17px; }
+      main { grid-template-columns: 1fr; gap: 15px; }
+      .stage { min-height: 450px; padding: 28px 18px 22px; }
+      .scene { min-height: 280px; }
+      .packaging { transform: scale(.88); }
+      .side { display: contents; }
+      .side-card { padding: 21px; }
+      .intro { max-width: 440px; }
+      .collection-card { order: 3; }
+      .collection-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> squishy surprise</div>
+      <div class="collection-pill" aria-live="polite">🧸 <span id="collection-count">0</span> collected</div>
+    </header>
+
+    <main>
+      <section class="stage" id="stage" aria-label="Squishy unboxing stage">
+        <div class="stage-label">your surprise is waiting</div>
+        <div class="scene">
+          <div class="spotlight" aria-hidden="true"></div>
+          <span class="sparkle one" aria-hidden="true">✦</span>
+          <span class="sparkle two" aria-hidden="true">✧</span>
+          <span class="sparkle three" aria-hidden="true">✦</span>
+          <div class="packaging" id="packaging" aria-hidden="true">
+            <div class="wrapper">
+              <div class="wrapper-sticker"><div><span class="bear">🐻</span><small>SOFT SURPRISE</small></div></div>
+              <div class="package-tie"></div>
+            </div>
+          </div>
+          <div class="toy" id="toy" role="button" tabindex="0" aria-label="Squish your new toy">
+            <div class="toy-body" id="toy-body">
+              <span class="toy-ears left"></span><span class="toy-ears right"></span>
+              <span class="toy-tail"></span><span class="toy-cheeks"></span><span class="toy-face">⌣</span>
+            </div>
+            <span class="toy-name" id="toy-name"></span>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button class="primary-button" id="open-button" type="button">Open your squishy ✨</button>
+          <button class="secondary-button" id="again-button" type="button" hidden>Open another</button>
+        </div>
+        <p class="hint" id="hint" aria-live="polite">A mystery friend is tucked inside. Go on, open it!</p>
+      </section>
+
+      <aside class="side">
+        <section class="side-card">
+          <h1>A little <em>surprise</em><br>for your day.</h1>
+          <p class="intro" id="description">Unwrap a mystery squishy, meet your new tiny friend, and give it a gentle squeeze. Every package holds a different one!</p>
+          <div class="rarity-card" aria-live="polite">
+            <div><span class="rarity-label">surprise rarity</span><span class="rarity-value" id="rarity">???</span></div>
+            <span class="rarity-stars" id="rarity-stars" aria-label="Rarity unknown">☆☆☆☆☆</span>
+          </div>
+        </section>
+
+        <section class="side-card collection-card">
+          <div class="section-heading"><h2>Your tiny collection</h2><small id="collection-subtitle">0 / 8 friends</small></div>
+          <div class="collection-grid" id="collection-grid" aria-label="Collected squishies">
+            <div class="collection-slot">?</div><div class="collection-slot">?</div>
+            <div class="collection-slot">?</div><div class="collection-slot">?</div>
+            <div class="collection-slot">?</div><div class="collection-slot">?</div>
+            <div class="collection-slot">?</div><div class="collection-slot">?</div>
+          </div>
+          <p class="collection-note">Collect all 8 cozy characters. Your discoveries stay saved on this device.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const friends = [
+        { name: "Peaches", emoji: "🍑", color: "linear-gradient(145deg, #ffd978, #ffad79)", rarity: "Common", stars: 1, note: "A peachy little pal with the softest squeeze." },
+        { name: "Mochi", emoji: "🐼", color: "linear-gradient(145deg, #f7f1e8, #d9c9b9)", rarity: "Common", stars: 1, note: "Round, squishy, and always ready for a cuddle." },
+        { name: "Berry", emoji: "🐰", color: "linear-gradient(145deg, #ffb8d6, #ec82b2)", rarity: "Uncommon", stars: 2, note: "A berry-sweet bunny who loves a gentle boop." },
+        { name: "Puddles", emoji: "🐸", color: "linear-gradient(145deg, #bceba4, #70c68c)", rarity: "Uncommon", stars: 2, note: "The happiest little frog in the whole pond." },
+        { name: "Cloudy", emoji: "🐱", color: "linear-gradient(145deg, #d7ceff, #a89ae8)", rarity: "Rare", stars: 3, note: "A dreamy cloud cat, soft as a little daydream." },
+        { name: "Boba", emoji: "🐻", color: "linear-gradient(145deg, #d6a77e, #a96d61)", rarity: "Rare", stars: 3, note: "A cozy bear with a warm, caramel-colored squish." },
+        { name: "Stardust", emoji: "🦄", color: "linear-gradient(145deg, #ffe0f5, #bd9cf2)", rarity: "Ultra rare", stars: 4, note: "A magical unicorn with extra sparkle and extra squish." },
+        { name: "Sprinkle", emoji: "🐥", color: "linear-gradient(145deg, #fff09b, #ffcb55)", rarity: "Legendary", stars: 5, note: "The sunny little legend! You found the rarest squish!" }
+      ];
+
+      const stage = document.getElementById("stage");
+      const openButton = document.getElementById("open-button");
+      const againButton = document.getElementById("again-button");
+      const toy = document.getElementById("toy");
+      const toyBody = document.getElementById("toy-body");
+      const hint = document.getElementById("hint");
+      const toast = document.getElementById("toast");
+      const storageKey = "squishy-surprise-collection";
+      let collection = loadCollection();
+      let currentFriend = null;
+      let toastTimer;
+
+      function loadCollection() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          return Array.isArray(saved) ? saved.filter(index => Number.isInteger(index) && index >= 0 && index < friends.length) : [];
+        } catch (error) {
+          console.warn("Could not load the saved squishy collection.", error);
+          return [];
+        }
+      }
+
+      function saveCollection() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(collection));
+        } catch (error) {
+          console.warn("Could not save the squishy collection.", error);
+          showToast("Your browser couldn't save this collection.");
+        }
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function renderCollection() {
+        const grid = document.getElementById("collection-grid");
+        grid.replaceChildren();
+        friends.forEach((friend, index) => {
+          const slot = document.createElement("div");
+          const discovered = collection.includes(index);
+          slot.className = `collection-slot${discovered ? " filled" : ""}`;
+          slot.textContent = discovered ? friend.emoji : "?";
+          slot.setAttribute("aria-label", discovered ? `${friend.name}, collected` : "Undiscovered squishy");
+          grid.append(slot);
+        });
+        document.getElementById("collection-count").textContent = collection.length;
+        document.getElementById("collection-subtitle").textContent = `${collection.length} / ${friends.length} friends`;
+      }
+
+      function openSurprise() {
+        const remaining = friends.map((friend, index) => index).filter(index => !collection.includes(index));
+        if (remaining.length === 0) {
+          showToast("You found every squishy! You're a collector superstar! ✨");
+          return;
+        }
+        const index = remaining[Math.floor(Math.random() * remaining.length)];
+        currentFriend = friends[index];
+        toyBody.style.setProperty("--toy-color", currentFriend.color);
+        document.getElementById("toy-name").textContent = `${currentFriend.emoji} ${currentFriend.name}`;
+        document.getElementById("rarity").textContent = currentFriend.rarity;
+        const stars = "★".repeat(currentFriend.stars) + "☆".repeat(5 - currentFriend.stars);
+        document.getElementById("rarity-stars").textContent = stars;
+        document.getElementById("rarity-stars").setAttribute("aria-label", `${currentFriend.stars} out of 5 rarity stars`);
+        document.getElementById("description").textContent = currentFriend.note;
+        stage.classList.add("revealed");
+        openButton.hidden = true;
+        againButton.hidden = false;
+        hint.textContent = "Your new friend is here! Tap or click them for a satisfying squish.";
+        toy.setAttribute("aria-label", `Squish ${currentFriend.name}`);
+        if (!collection.includes(index)) {
+          collection.push(index);
+          saveCollection();
+          renderCollection();
+        }
+        showToast(`You found ${currentFriend.name}! ${currentFriend.rarity} squishy ✨`);
+      }
+
+      function squish() {
+        if (!currentFriend) return;
+        toy.classList.remove("squishing");
+        void toy.offsetWidth;
+        toy.classList.add("squishing");
+        hint.textContent = `${currentFriend.name} says: squish, squish!`;
+        setTimeout(() => toy.classList.remove("squishing"), 420);
+      }
+
+      function resetStage() {
+        currentFriend = null;
+        stage.classList.remove("revealed");
+        openButton.hidden = false;
+        againButton.hidden = true;
+        document.getElementById("rarity").textContent = "???";
+        document.getElementById("rarity-stars").textContent = "☆☆☆☆☆";
+        document.getElementById("rarity-stars").setAttribute("aria-label", "Rarity unknown");
+        document.getElementById("description").textContent = "Unwrap a mystery squishy, meet your new tiny friend, and give it a gentle squeeze. Every package holds a different one!";
+        hint.textContent = "A mystery friend is tucked inside. Go on, open it!";
+      }
+
+      openButton.addEventListener("click", openSurprise);
+      againButton.addEventListener("click", resetStage);
+      toy.addEventListener("click", squish);
+      toy.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          squish();
+        }
+      });
+
+      renderCollection();
+    })();
+  </script>
+</body>
+</html>
