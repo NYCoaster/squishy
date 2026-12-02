@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8f1">
-  <title>Squishy Surprise — Opening Simulator</title>
+  <title>Dumpling Squishy Surprise — Opening Simulator</title>
   <style>
     :root {
       color-scheme: light;
@@ -274,11 +274,11 @@
     .toy-body {
       position: relative;
       display: grid;
-      width: 158px;
-      height: 160px;
+      width: 170px;
+      height: 150px;
       place-items: center;
       border: 4px solid #ffffffb8;
-      border-radius: 48% 48% 43% 43%;
+      border-radius: 50% 50% 46% 46% / 65% 65% 42% 42%;
       background: var(--toy-color, linear-gradient(145deg, #ffd978, #ffad79));
       box-shadow:
         inset -13px -16px 0 #9c53851c,
@@ -289,7 +289,7 @@
 
     .toy-body::before, .toy-body::after {
       position: absolute;
-      top: 45px;
+      top: 67px;
       width: 11px;
       height: 15px;
       border-radius: 50%;
@@ -297,12 +297,34 @@
       content: "";
     }
 
-    .toy-body::before { left: 48px; }
-    .toy-body::after { right: 48px; }
+    .toy-body::before { left: 52px; }
+    .toy-body::after { right: 52px; }
+
+    .dumpling-pleats {
+      position: absolute;
+      top: 12px;
+      width: 105px;
+      height: 31px;
+      border-radius: 50%;
+      background: repeating-linear-gradient(105deg, transparent 0 11px, #fff8 12px 14px, transparent 15px 25px);
+      pointer-events: none;
+    }
+
+    .dumpling-knot {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 31px;
+      height: 29px;
+      border: 4px solid #ffffffb8;
+      border-radius: 50% 50% 45% 45%;
+      background: inherit;
+      transform: translateX(-50%);
+    }
 
     .toy-face {
       position: absolute;
-      top: 69px;
+      top: 91px;
       color: #9c5967;
       font-size: 1.1rem;
       font-weight: 850;
@@ -310,40 +332,13 @@
 
     .toy-cheeks {
       position: absolute;
-      top: 66px;
-      left: 28px;
+      top: 86px;
+      left: 30px;
       width: 18px;
       height: 9px;
       border-radius: 50%;
       background: #f4779160;
-      box-shadow: 83px 0 #f4779160;
-    }
-
-    .toy-ears {
-      position: absolute;
-      top: -8px;
-      z-index: -1;
-      width: 36px;
-      height: 48px;
-      border: 4px solid #ffffffb8;
-      border-radius: 60% 60% 40% 40%;
-      background: inherit;
-    }
-
-    .toy-ears.left { left: 14px; transform: rotate(-20deg); }
-    .toy-ears.right { right: 14px; transform: rotate(20deg); }
-
-    .toy-tail {
-      position: absolute;
-      right: -23px;
-      bottom: 22px;
-      z-index: -1;
-      width: 47px;
-      height: 47px;
-      border: 4px solid #ffffffb8;
-      border-radius: 50%;
-      background: inherit;
-      box-shadow: inset -6px -6px 0 #9c53851c;
+      box-shadow: 92px 0 #f4779160;
     }
 
     .toy-name {
@@ -485,17 +480,57 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 2px;
     }
 
     .collection-slot {
+      position: relative;
       display: grid;
-      min-height: 75px;
+      min-height: 88px;
       place-items: center;
+      align-content: center;
+      gap: 3px;
+      padding: 10px 5px 15px;
       border: 1px dashed #e7dce8;
       border-radius: 16px;
       background: #fff9fc;
       color: #d6c9d8;
-      font-size: 1.35rem;
+      font-size: 1.55rem;
+      text-align: center;
+    }
+
+    .collection-empty {
+      grid-column: 1 / -1;
+      padding: 18px 10px;
+      color: #a18fa5;
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .collection-name {
+      color: #806f83;
+      font-size: .61rem;
+      font-weight: 750;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .collection-quantity {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      min-width: 20px;
+      padding: 2px 5px;
+      border-radius: 99px;
+      background: #fff;
+      color: #8d6a86;
+      font-size: .65rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-align: center;
+      box-shadow: 0 2px 6px #674f6520;
     }
 
     .collection-slot.filled {
@@ -578,13 +613,13 @@
 <body>
   <div class="page">
     <header>
-      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> squishy surprise</div>
-      <div class="collection-pill" aria-live="polite">🧸 <span id="collection-count">0</span> collected</div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> dumpling squishies</div>
+      <div class="collection-pill" aria-live="polite">🥟 <span id="collection-count">0</span> collected</div>
     </header>
 
     <main>
       <section class="stage" id="stage" aria-label="Squishy unboxing stage">
-        <div class="stage-label">your surprise is waiting</div>
+        <div class="stage-label">your dumpling is waiting</div>
         <div class="scene">
           <div class="spotlight" aria-hidden="true"></div>
           <span class="sparkle one" aria-hidden="true">✦</span>
@@ -592,29 +627,29 @@
           <span class="sparkle three" aria-hidden="true">✦</span>
           <div class="packaging" id="packaging" aria-hidden="true">
             <div class="wrapper">
-              <div class="wrapper-sticker"><div><span class="bear">🐻</span><small>SOFT SURPRISE</small></div></div>
+              <div class="wrapper-sticker"><div><span class="bear">🥟</span><small>DUMPLING SURPRISE</small></div></div>
               <div class="package-tie"></div>
             </div>
           </div>
           <div class="toy" id="toy" role="button" tabindex="0" aria-label="Squish your new toy">
             <div class="toy-body" id="toy-body">
-              <span class="toy-ears left"></span><span class="toy-ears right"></span>
-              <span class="toy-tail"></span><span class="toy-cheeks"></span><span class="toy-face">⌣</span>
+              <span class="dumpling-pleats"></span><span class="dumpling-knot"></span>
+              <span class="toy-cheeks"></span><span class="toy-face">⌣</span>
             </div>
             <span class="toy-name" id="toy-name"></span>
           </div>
         </div>
         <div class="stage-actions">
-          <button class="primary-button" id="open-button" type="button">Open your squishy ✨</button>
+          <button class="primary-button" id="open-button" type="button">Open a dumpling ✨</button>
           <button class="secondary-button" id="again-button" type="button" hidden>Open another</button>
         </div>
-        <p class="hint" id="hint" aria-live="polite">A mystery friend is tucked inside. Go on, open it!</p>
+        <p class="hint" id="hint" aria-live="polite">A mystery dumpling is tucked inside. Go on, open it!</p>
       </section>
 
       <aside class="side">
         <section class="side-card">
           <h1>A little <em>surprise</em><br>for your day.</h1>
-          <p class="intro" id="description">Unwrap a mystery squishy, meet your new tiny friend, and give it a gentle squeeze. Every package holds a different one!</p>
+          <p class="intro" id="description">Unwrap one of 1,000 dumpling squishies, meet your new tiny friend, and give it a gentle squeeze. Collect different styles—or find a dupe!</p>
           <div class="rarity-card" aria-live="polite">
             <div><span class="rarity-label">surprise rarity</span><span class="rarity-value" id="rarity">???</span></div>
             <span class="rarity-stars" id="rarity-stars" aria-label="Rarity unknown">☆☆☆☆☆</span>
@@ -622,14 +657,9 @@
         </section>
 
         <section class="side-card collection-card">
-          <div class="section-heading"><h2>Your tiny collection</h2><small id="collection-subtitle">0 / 8 friends</small></div>
-          <div class="collection-grid" id="collection-grid" aria-label="Collected squishies">
-            <div class="collection-slot">?</div><div class="collection-slot">?</div>
-            <div class="collection-slot">?</div><div class="collection-slot">?</div>
-            <div class="collection-slot">?</div><div class="collection-slot">?</div>
-            <div class="collection-slot">?</div><div class="collection-slot">?</div>
-          </div>
-          <p class="collection-note">Collect all 8 cozy characters. Your discoveries stay saved on this device.</p>
+          <div class="section-heading"><h2>Your dumpling tray</h2><small id="collection-subtitle">0 / 1,000 options</small></div>
+          <div class="collection-grid" id="collection-grid" aria-label="Collected dumpling squishies"></div>
+          <p class="collection-note">Discover all 1,000 dumpling styles. Duplicate finds count too! Your tray stays saved on this device.</p>
         </section>
       </aside>
     </main>
@@ -639,15 +669,61 @@
   <script>
     (() => {
       const friends = [
-        { name: "Peaches", emoji: "🍑", color: "linear-gradient(145deg, #ffd978, #ffad79)", rarity: "Common", stars: 1, note: "A peachy little pal with the softest squeeze." },
-        { name: "Mochi", emoji: "🐼", color: "linear-gradient(145deg, #f7f1e8, #d9c9b9)", rarity: "Common", stars: 1, note: "Round, squishy, and always ready for a cuddle." },
-        { name: "Berry", emoji: "🐰", color: "linear-gradient(145deg, #ffb8d6, #ec82b2)", rarity: "Uncommon", stars: 2, note: "A berry-sweet bunny who loves a gentle boop." },
-        { name: "Puddles", emoji: "🐸", color: "linear-gradient(145deg, #bceba4, #70c68c)", rarity: "Uncommon", stars: 2, note: "The happiest little frog in the whole pond." },
-        { name: "Cloudy", emoji: "🐱", color: "linear-gradient(145deg, #d7ceff, #a89ae8)", rarity: "Rare", stars: 3, note: "A dreamy cloud cat, soft as a little daydream." },
-        { name: "Boba", emoji: "🐻", color: "linear-gradient(145deg, #d6a77e, #a96d61)", rarity: "Rare", stars: 3, note: "A cozy bear with a warm, caramel-colored squish." },
-        { name: "Stardust", emoji: "🦄", color: "linear-gradient(145deg, #ffe0f5, #bd9cf2)", rarity: "Ultra rare", stars: 4, note: "A magical unicorn with extra sparkle and extra squish." },
-        { name: "Sprinkle", emoji: "🐥", color: "linear-gradient(145deg, #fff09b, #ffcb55)", rarity: "Legendary", stars: 5, note: "The sunny little legend! You found the rarest squish!" }
+        { name: "Xiao Bao", emoji: "🥟", color: "linear-gradient(145deg, #fff0cb, #e8ba81)", rarity: "Common", stars: 1, note: "A classic little soup dumpling with a cozy golden glow." },
+        { name: "Chive Pocket", emoji: "🥟", color: "linear-gradient(145deg, #d7edaa, #91bd76)", rarity: "Common", stars: 1, note: "A fresh and friendly dumpling stuffed with garden greens." },
+        { name: "Mushroom Bao", emoji: "🥟", color: "linear-gradient(145deg, #ead5c5, #bc9681)", rarity: "Common", stars: 1, note: "Earthy, mellow, and wonderfully pillowy." },
+        { name: "Carrot Cutie", emoji: "🥟", color: "linear-gradient(145deg, #ffd39e, #f49b69)", rarity: "Common", stars: 1, note: "A bright little veggie dumpling with a sunny squish." },
+        { name: "Berry Bao", emoji: "🥟", color: "linear-gradient(145deg, #ffc4d8, #e983a8)", rarity: "Uncommon", stars: 2, note: "A sweet pink bao with a berry-soft middle." },
+        { name: "Taro Puff", emoji: "🥟", color: "linear-gradient(145deg, #e3c9f4, #b18bd2)", rarity: "Uncommon", stars: 2, note: "A lilac taro dumpling, fluffy as a little cloud." },
+        { name: "Pumpkin Potsticker", emoji: "🥟", color: "linear-gradient(145deg, #ffd27b, #e9984c)", rarity: "Uncommon", stars: 2, note: "A golden pumpkin potsticker with a happy little crimp." },
+        { name: "Curry Cloud", emoji: "🥟", color: "linear-gradient(145deg, #ffe797, #e8bd54)", rarity: "Uncommon", stars: 2, note: "A warm curry dumpling with a soft, sunny center." },
+        { name: "Matcha Mochi", emoji: "🥟", color: "linear-gradient(145deg, #cce5a4, #85b779)", rarity: "Rare", stars: 3, note: "A smooth matcha mochi dumpling, extra bouncy and extra soft." },
+        { name: "Black Sesame Bao", emoji: "🥟", color: "linear-gradient(145deg, #c8b9b1, #81716d)", rarity: "Rare", stars: 3, note: "A little toasted sesame bao with a mellow, cozy vibe." },
+        { name: "Chili Crisp Champ", emoji: "🥟", color: "linear-gradient(145deg, #ffb07d, #e66c58)", rarity: "Rare", stars: 3, note: "Looks spicy, feels squishy. This dumpling is all charm." },
+        { name: "Rainbow Har Gow", emoji: "🥟", color: "linear-gradient(145deg, #ffc7ed, #a8c8f4)", rarity: "Rare", stars: 3, note: "A shimmering rainbow dumpling with a translucent-looking glow." },
+        { name: "Peach Bun", emoji: "🥟", color: "linear-gradient(145deg, #ffd6b5, #ff9f9e)", rarity: "Ultra rare", stars: 4, note: "A peach-shaped bao with the sweetest, squishiest smile." },
+        { name: "Moon Festival", emoji: "🥟", color: "linear-gradient(145deg, #d8d0ff, #9387d4)", rarity: "Ultra rare", stars: 4, note: "A moonlit dumpling sprinkled with a little midnight magic." },
+        { name: "Golden Gyoza", emoji: "🥟", color: "linear-gradient(145deg, #fff09b, #edb84c)", rarity: "Ultra rare", stars: 4, note: "A perfectly golden gyoza, crisp-looking and cloud-soft." },
+        { name: "Lucky Dragon Dumpling", emoji: "🥟", color: "linear-gradient(145deg, #b9edc4, #55b890)", rarity: "Legendary", stars: 5, note: "The legendary lucky dumpling! A rare little treasure for your tray." }
       ];
+
+      const styles = ["Crescent", "Lucky", "Cozy", "Golden", "Rose", "Moonlit", "Garden", "Starry", "Rainbow", "Tiny"];
+      const fillings = ["Tofu", "Chive", "Mushroom", "Carrot", "Red Bean", "Taro", "Pumpkin", "Curry", "Matcha", "Sesame"];
+      const finishes = [
+        { name: "Velvet", color: "linear-gradient(145deg, #f8d6c0, #d6a183)" },
+        { name: "Crystal", color: "linear-gradient(145deg, #d7edff, #91b9e8)" },
+        { name: "Peach Glaze", color: "linear-gradient(145deg, #ffd6b5, #ff9f9e)" },
+        { name: "Mint Glaze", color: "linear-gradient(145deg, #d8f1cc, #88c7a2)" },
+        { name: "Berry Glaze", color: "linear-gradient(145deg, #ffc4d8, #e983a8)" },
+        { name: "Taro Glaze", color: "linear-gradient(145deg, #e3c9f4, #b18bd2)" },
+        { name: "Honey Glaze", color: "linear-gradient(145deg, #fff09b, #edb84c)" },
+        { name: "Sesame Dust", color: "linear-gradient(145deg, #d3c3b9, #968176)" },
+        { name: "Stardust", color: "linear-gradient(145deg, #ffe0f5, #bd9cf2)" },
+        { name: "Chili Shine", color: "linear-gradient(145deg, #ffb07d, #e66c58)" }
+      ];
+      const rarityNames = ["", "Common", "Uncommon", "Rare", "Ultra rare", "Legendary"];
+      let generatedCount = 0;
+      generation:
+      for (const style of styles) {
+        for (const filling of fillings) {
+          for (const finish of finishes) {
+            if (friends.length === 1000) break generation;
+            generatedCount++;
+            const stars = generatedCount % 100 < 55 ? 1
+              : generatedCount % 100 < 80 ? 2
+                : generatedCount % 100 < 93 ? 3
+                  : generatedCount % 100 < 99 ? 4 : 5;
+            friends.push({
+              name: `${style} ${filling} ${finish.name} Dumpling`,
+              emoji: "🥟",
+              color: finish.color,
+              rarity: rarityNames[stars],
+              stars,
+              note: `A ${style.toLowerCase()} ${filling.toLowerCase()} dumpling with a ${finish.name.toLowerCase()} finish.`
+            });
+          }
+        }
+      }
 
       const stage = document.getElementById("stage");
       const openButton = document.getElementById("open-button");
@@ -690,25 +766,38 @@
       function renderCollection() {
         const grid = document.getElementById("collection-grid");
         grid.replaceChildren();
-        friends.forEach((friend, index) => {
+        const quantities = new Map();
+        collection.forEach(index => quantities.set(index, (quantities.get(index) || 0) + 1));
+        if (quantities.size === 0) {
+          const empty = document.createElement("div");
+          empty.className = "collection-empty";
+          empty.textContent = "Your tray is empty. Open a dumpling to start collecting!";
+          grid.append(empty);
+        }
+        quantities.forEach((quantity, index) => {
+          const friend = friends[index];
           const slot = document.createElement("div");
-          const discovered = collection.includes(index);
-          slot.className = `collection-slot${discovered ? " filled" : ""}`;
-          slot.textContent = discovered ? friend.emoji : "?";
-          slot.setAttribute("aria-label", discovered ? `${friend.name}, collected` : "Undiscovered squishy");
+          slot.className = "collection-slot filled";
+          slot.style.background = friend.color;
+          slot.setAttribute("aria-label", `${friend.name}, collected ${quantity} ${quantity === 1 ? "time" : "times"}`);
+          slot.title = `${friend.name} ×${quantity}`;
+          slot.append(document.createTextNode(friend.emoji));
+          const label = document.createElement("span");
+          label.className = "collection-name";
+          label.textContent = friend.name;
+          slot.append(label);
+          const badge = document.createElement("span");
+          badge.className = "collection-quantity";
+          badge.textContent = `×${quantity}`;
+          slot.append(badge);
           grid.append(slot);
         });
         document.getElementById("collection-count").textContent = collection.length;
-        document.getElementById("collection-subtitle").textContent = `${collection.length} / ${friends.length} friends`;
+        document.getElementById("collection-subtitle").textContent = `${quantities.size} / ${friends.length} options`;
       }
 
       function openSurprise() {
-        const remaining = friends.map((friend, index) => index).filter(index => !collection.includes(index));
-        if (remaining.length === 0) {
-          showToast("You found every squishy! You're a collector superstar! ✨");
-          return;
-        }
-        const index = remaining[Math.floor(Math.random() * remaining.length)];
+        const index = Math.floor(Math.random() * friends.length);
         currentFriend = friends[index];
         toyBody.style.setProperty("--toy-color", currentFriend.color);
         document.getElementById("toy-name").textContent = `${currentFriend.emoji} ${currentFriend.name}`;
@@ -720,14 +809,13 @@
         stage.classList.add("revealed");
         openButton.hidden = true;
         againButton.hidden = false;
-        hint.textContent = "Your new friend is here! Tap or click them for a satisfying squish.";
+        hint.textContent = "Your dumpling is here! Tap or click it for a satisfying squish.";
         toy.setAttribute("aria-label", `Squish ${currentFriend.name}`);
-        if (!collection.includes(index)) {
-          collection.push(index);
-          saveCollection();
-          renderCollection();
-        }
-        showToast(`You found ${currentFriend.name}! ${currentFriend.rarity} squishy ✨`);
+        collection.push(index);
+        saveCollection();
+        renderCollection();
+        const copies = collection.filter(collectedIndex => collectedIndex === index).length;
+        showToast(copies > 1 ? `You found another ${currentFriend.name}! That's ${copies} now! 🥟` : `You found ${currentFriend.name}! ${currentFriend.rarity} dumpling ✨`);
       }
 
       function squish() {
@@ -747,8 +835,8 @@
         document.getElementById("rarity").textContent = "???";
         document.getElementById("rarity-stars").textContent = "☆☆☆☆☆";
         document.getElementById("rarity-stars").setAttribute("aria-label", "Rarity unknown");
-        document.getElementById("description").textContent = "Unwrap a mystery squishy, meet your new tiny friend, and give it a gentle squeeze. Every package holds a different one!";
-        hint.textContent = "A mystery friend is tucked inside. Go on, open it!";
+        document.getElementById("description").textContent = "Unwrap one of 1,000 dumpling squishies, meet your new tiny friend, and give it a gentle squeeze. Collect different styles—or find a dupe!";
+        hint.textContent = "A mystery dumpling is tucked inside. Go on, open it!";
       }
 
       openButton.addEventListener("click", openSurprise);
