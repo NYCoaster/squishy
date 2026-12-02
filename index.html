@@ -178,83 +178,72 @@
 
     .wrapper {
       position: absolute;
-      inset: 3px 8px 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 4px solid #fff;
-      border-radius: 38px 38px 31px 31px;
-      background:
-        radial-gradient(circle at 30% 25%, #fff9 0 6px, transparent 7px),
-        radial-gradient(circle at 70% 66%, #fff7 0 5px, transparent 6px),
-        linear-gradient(145deg, #ffb8ce, #ff82a8 62%, #fa749e);
-      box-shadow: inset 0 -12px 0 #e95f8a22, 0 20px 30px #f7789a2c;
+      inset: 8px 5px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 13px 15px;
+      border: 7px solid #d5ab73;
+      border-radius: 27px 27px 22px 22px;
+      background: linear-gradient(145deg, #f8dfb8, #eac28b 65%, #d9ad76);
+      box-shadow:
+        inset 0 0 0 3px #fcebd3,
+        inset 0 -10px 0 #bd8a5633,
+        0 18px 25px #805a3b30;
       transition: transform .55s ease, opacity .45s ease;
     }
 
-    .wrapper::before, .wrapper::after {
+    .wrapper::before {
       position: absolute;
-      top: 0;
-      width: 35px;
-      height: 100%;
-      background: #fff3;
+      z-index: 2;
+      inset: -7px;
+      border: 2px solid #ffffffc9;
+      border-radius: inherit;
+      background:
+        linear-gradient(115deg, #ffffff70, transparent 35% 68%, #ffffff48),
+        #ffffff24;
+      box-shadow: inset 0 0 10px #fff9, 0 3px 8px #fff5;
       content: "";
-      transform: skew(-12deg);
+      pointer-events: none;
     }
 
-    .wrapper::before { left: 19px; }
-    .wrapper::after { right: 16px; }
-
-    .wrapper-sticker {
-      z-index: 1;
-      display: grid;
-      width: 126px;
-      height: 126px;
-      place-items: center;
-      border: 5px solid #fff;
-      border-radius: 50%;
-      background: #fff8f4;
-      box-shadow: 0 7px 0 #e8759524;
+    .tray-label {
+      color: #7e593d;
+      font-size: .67rem;
+      font-weight: 950;
+      letter-spacing: .15em;
       text-align: center;
-      transform: rotate(-5deg);
+      text-shadow: 0 1px #fff9;
     }
 
-    .wrapper-sticker .bear { font-size: 3rem; line-height: 1; }
-    .wrapper-sticker small {
-      display: block;
-      margin-top: 4px;
-      color: #cb6683;
-      font-size: .62rem;
-      font-weight: 900;
-      letter-spacing: .1em;
+    .tray-wells {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px;
+      border: 2px solid #c99d68;
+      border-radius: 17px;
+      background: #d3a873;
+      box-shadow: inset 0 3px 6px #956b453c, 0 2px 0 #fff8;
     }
 
-    .package-tie {
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      width: 76px;
-      height: 24px;
-      border: 4px solid #fff;
-      border-radius: 20px;
-      background: #ff9fbb;
-      box-shadow: 0 5px 0 #e8759524;
-      transform: translateX(-50%);
+    .tray-dumpling {
+      display: grid;
+      min-width: 0;
+      aspect-ratio: 1.2;
+      place-items: center;
+      border: 2px solid #c59c6d;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(105deg, transparent 0 6px, #b37d4a2c 7px 8px, transparent 9px 13px),
+        linear-gradient(145deg, #fff5df, #e9c79d);
+      box-shadow: inset 0 3px 4px #fff9, 0 2px 2px #845e3938;
+      color: #b68152;
+      font-size: 1.1rem;
     }
 
-    .package-tie::before, .package-tie::after {
-      position: absolute;
-      top: -14px;
-      width: 26px;
-      height: 26px;
-      border: 4px solid #fff;
-      border-radius: 50% 50% 4px 50%;
-      background: #ff9fbb;
-      content: "";
-    }
-
-    .package-tie::before { left: 7px; transform: rotate(-34deg); }
-    .package-tie::after { right: 7px; transform: rotate(125deg); }
+    .tray-dumpling:nth-child(3n + 2) { background-color: #efc1a8; }
 
     .toy {
       position: absolute;
@@ -482,7 +471,11 @@
       gap: 8px;
       max-height: 330px;
       overflow-y: auto;
-      padding: 2px;
+      padding: 10px;
+      border: 2px solid #d9b685;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #f4dfbf, #dfbd91);
+      box-shadow: inset 0 0 0 3px #fff4, inset 0 4px 9px #a77a4b30;
     }
 
     .collection-slot {
@@ -493,9 +486,9 @@
       align-content: center;
       gap: 3px;
       padding: 10px 5px 15px;
-      border: 1px dashed #e7dce8;
-      border-radius: 16px;
-      background: #fff9fc;
+      border: 2px solid #cba677;
+      border-radius: 50%;
+      background: #c69a68;
       color: #d6c9d8;
       font-size: 1.55rem;
       text-align: center;
@@ -511,16 +504,18 @@
 
     .collection-name {
       color: #806f83;
+      max-width: 100%;
       font-size: .61rem;
       font-weight: 750;
       line-height: 1.2;
+      text-shadow: 0 1px #fff9;
       overflow-wrap: anywhere;
     }
 
     .collection-quantity {
       position: absolute;
-      right: 5px;
-      bottom: 5px;
+      right: 0;
+      bottom: 0;
       min-width: 20px;
       padding: 2px 5px;
       border-radius: 99px;
@@ -535,9 +530,8 @@
 
     .collection-slot.filled {
       border-style: solid;
-      border-color: #f1e2ea;
-      background: linear-gradient(145deg, #fff1f6, #fffaf3);
-      font-size: 1.75rem;
+      border-color: #cba677;
+      font-size: 1.55rem;
       animation: pop-in .35s cubic-bezier(.2, 1.6, .5, 1);
     }
 
@@ -627,8 +621,11 @@
           <span class="sparkle three" aria-hidden="true">✦</span>
           <div class="packaging" id="packaging" aria-hidden="true">
             <div class="wrapper">
-              <div class="wrapper-sticker"><div><span class="bear">🥟</span><small>DUMPLING SURPRISE</small></div></div>
-              <div class="package-tie"></div>
+              <div class="tray-label">DUMPLING SQUISHIES</div>
+              <div class="tray-wells">
+                <span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span>
+                <span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span><span class="tray-dumpling">🥟</span>
+              </div>
             </div>
           </div>
           <div class="toy" id="toy" role="button" tabindex="0" aria-label="Squish your new toy">
@@ -641,7 +638,7 @@
         </div>
         <div class="stage-actions">
           <button class="primary-button" id="open-button" type="button">Open a dumpling ✨</button>
-          <button class="secondary-button" id="again-button" type="button" hidden>Open another</button>
+          <button class="secondary-button" id="again-button" type="button" hidden>Open another dumpling 🥟</button>
         </div>
         <p class="hint" id="hint" aria-live="polite">A mystery dumpling is tucked inside. Go on, open it!</p>
       </section>
@@ -827,20 +824,8 @@
         setTimeout(() => toy.classList.remove("squishing"), 420);
       }
 
-      function resetStage() {
-        currentFriend = null;
-        stage.classList.remove("revealed");
-        openButton.hidden = false;
-        againButton.hidden = true;
-        document.getElementById("rarity").textContent = "???";
-        document.getElementById("rarity-stars").textContent = "☆☆☆☆☆";
-        document.getElementById("rarity-stars").setAttribute("aria-label", "Rarity unknown");
-        document.getElementById("description").textContent = "Unwrap one of 1,000 dumpling squishies, meet your new tiny friend, and give it a gentle squeeze. Collect different styles—or find a dupe!";
-        hint.textContent = "A mystery dumpling is tucked inside. Go on, open it!";
-      }
-
       openButton.addEventListener("click", openSurprise);
-      againButton.addEventListener("click", resetStage);
+      againButton.addEventListener("click", openSurprise);
       toy.addEventListener("click", squish);
       toy.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
