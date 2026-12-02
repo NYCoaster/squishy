@@ -182,14 +182,15 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
-      padding: 18px 13px 15px;
-      border: 7px solid #d5ab73;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 13px 15px;
+      border: 7px solid #d68aa9;
       border-radius: 27px 27px 22px 22px;
-      background: linear-gradient(145deg, #f8dfb8, #eac28b 65%, #d9ad76);
+      background: linear-gradient(145deg, #ffd8e5, #f6a9c5 65%, #e887aa);
       box-shadow:
-        inset 0 0 0 3px #fcebd3,
-        inset 0 -10px 0 #bd8a5633,
+        inset 0 0 0 3px #fff0f5,
+        inset 0 -10px 0 #b74f7933,
         0 18px 25px #805a3b30;
       transition: transform .55s ease, opacity .45s ease;
     }
@@ -208,39 +209,59 @@
       pointer-events: none;
     }
 
-    .tray-label {
-      color: #7e593d;
-      font-size: .67rem;
+    .pack-seal {
+      position: absolute;
+      top: 4px;
+      left: 12px;
+      right: 12px;
+      height: 10px;
+      border-top: 2px dashed #fff9;
+      border-bottom: 2px dashed #fff9;
+    }
+
+    .blind-box-brand {
+      color: #9c426c;
+      font-size: .62rem;
       font-weight: 950;
-      letter-spacing: .15em;
+      letter-spacing: .16em;
+      text-align: center;
+    }
+
+    .mystery-mark {
+      display: grid;
+      width: 82px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 3px solid #fff9;
+      border-radius: 27px;
+      background: linear-gradient(145deg, #fff8fc, #f3d9fa);
+      box-shadow: 0 5px 0 #b8618b66, 0 8px 14px #9b4e7040;
+      color: #a45baf;
+      font-size: 3.4rem;
+      font-weight: 950;
+      line-height: 1;
+      text-shadow: 0 3px 0 #fff;
+      transform: rotate(-6deg);
+    }
+
+    .blind-box-copy {
+      color: #7c4665;
+      font-size: .67rem;
+      font-weight: 900;
+      letter-spacing: .09em;
       text-align: center;
       text-shadow: 0 1px #fff9;
     }
 
-    .tray-wells {
-      display: grid;
-      min-height: 92px;
-      place-items: center;
-      padding: 8px;
-      border: 2px solid #c99d68;
-      border-radius: 17px;
-      background: #d3a873;
-      box-shadow: inset 0 3px 6px #956b453c, 0 2px 0 #fff8;
-    }
-
-    .tray-dumpling {
-      display: grid;
-      width: 62px;
-      aspect-ratio: 1.2;
-      place-items: center;
-      border: 2px solid #c59c6d;
-      border-radius: 50%;
-      background:
-        repeating-linear-gradient(105deg, transparent 0 6px, #b37d4a2c 7px 8px, transparent 9px 13px),
-        linear-gradient(145deg, #fff5df, #e9c79d);
-      box-shadow: inset 0 3px 4px #fff9, 0 2px 2px #845e3938;
-      color: #b68152;
-      font-size: 1.1rem;
+    .blind-box-series {
+      padding: 4px 9px;
+      border: 1px solid #fff9;
+      border-radius: 99px;
+      background: #fff5;
+      color: #904e70;
+      font-size: .54rem;
+      font-weight: 850;
+      letter-spacing: .12em;
     }
 
     .toy {
@@ -379,8 +400,8 @@
       box-shadow: 0 8px 0 #da527d, 0 13px 22px #ef6c9536;
     }
 
-    .primary-button:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #da527d, 0 16px 25px #ef6c9536; }
-    .primary-button:active { transform: translateY(5px); box-shadow: 0 3px 0 #da527d; }
+    .primary-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 0 #da527d, 0 16px 25px #ef6c9536; }
+    .primary-button:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 #da527d; }
 
     .secondary-button {
       color: #745e80;
@@ -388,7 +409,8 @@
       background: #fff;
     }
 
-    .secondary-button:hover { background: #fff4f8; transform: translateY(-1px); }
+    .secondary-button:hover:not(:disabled) { background: #fff4f8; transform: translateY(-1px); }
+    .primary-button:disabled, .secondary-button:disabled { cursor: not-allowed; opacity: .7; transform: none; }
     button:focus-visible, .toy:focus-visible { outline: 3px solid #9577d5; outline-offset: 4px; }
 
     .hint {
@@ -619,10 +641,11 @@
           <span class="sparkle three" aria-hidden="true">✦</span>
           <div class="packaging" id="packaging" aria-hidden="true">
             <div class="wrapper">
-              <div class="tray-label">DUMPLING STEAMER</div>
-              <div class="tray-wells">
-                <span class="tray-dumpling">🥟</span>
-              </div>
+              <span class="pack-seal"></span>
+              <div class="blind-box-brand">DUMPLING SQUISHIES</div>
+              <div class="mystery-mark">?</div>
+              <div class="blind-box-copy">MYSTERY<br>SQUISHY INSIDE</div>
+              <div class="blind-box-series">SURPRISE SERIES 01</div>
             </div>
           </div>
           <div class="toy" id="toy" role="button" tabindex="0" aria-label="Squish your new toy">
@@ -681,9 +704,13 @@
       const hint = document.getElementById("hint");
       const toast = document.getElementById("toast");
       const storageKey = "squishy-surprise-collection-v2";
+      const lastOpenedStorageKey = "squishy-surprise-last-open-v1";
+      const cooldownDuration = 60_000;
       let collection = loadCollection();
       let currentFriend = null;
       let toastTimer;
+      let cooldownTimer;
+      let lastOpenedAt = loadLastOpenedAt();
 
       function loadCollection() {
         try {
@@ -702,6 +729,42 @@
           console.warn("Could not save the squishy collection.", error);
           showToast("Your browser couldn't save this collection.");
         }
+      }
+
+      function loadLastOpenedAt() {
+        try {
+          const saved = Number(localStorage.getItem(lastOpenedStorageKey));
+          return Number.isFinite(saved) && saved > 0 ? saved : 0;
+        } catch (error) {
+          console.warn("Could not load the last squishy opening time.", error);
+          return 0;
+        }
+      }
+
+      function updateOpenButtons() {
+        const remaining = Math.max(0, lastOpenedAt + cooldownDuration - Date.now());
+        const seconds = Math.ceil(remaining / 1000);
+        const countdown = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+        const waiting = remaining > 0;
+
+        openButton.disabled = waiting;
+        openButton.textContent = waiting ? `Open a dumpling in ${countdown}` : "Open a dumpling ✨";
+        againButton.disabled = waiting;
+        againButton.textContent = waiting ? `Open another in ${countdown}` : "Open another dumpling 🥟";
+
+        clearInterval(cooldownTimer);
+        if (waiting) cooldownTimer = setInterval(updateOpenButtons, 1000);
+      }
+
+      function startCooldown() {
+        lastOpenedAt = Date.now();
+        try {
+          localStorage.setItem(lastOpenedStorageKey, String(lastOpenedAt));
+        } catch (error) {
+          console.warn("Could not save the last squishy opening time.", error);
+          showToast("Your browser couldn't save the opening timer.");
+        }
+        updateOpenButtons();
       }
 
       function showToast(message) {
@@ -750,6 +813,8 @@
       }
 
       function openSurprise() {
+        if (Date.now() < lastOpenedAt + cooldownDuration) return;
+        startCooldown();
         currentFriend = chooseFriend();
         const index = friends.indexOf(currentFriend);
         toyBody.style.setProperty("--toy-color", currentFriend.color);
@@ -791,6 +856,7 @@
       });
 
       renderCollection();
+      updateOpenButtons();
     })();
   </script>
 </body>
